@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Khaled — Cybersecurity &amp; Computer Science</title>
+<meta name="description" content="Mohamed Khaled Amin — computer science student at El Shorouk Academy, focused on cybersecurity.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2305060a'/%3E%3Ctext x='50' y='68' font-family='Helvetica,Arial' font-size='50' font-weight='800' fill='%2322d3ee' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#05060a;
+  --ink:#eef1f6;
+  --dim:#8b94a3;
+  --line:rgba(255,255,255,.08);
+  --cyan:#22d3ee;
+  --violet:#a78bfa;
+  --max:1120px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(34,211,238,.25)}
+
+/* ---------- atmosphere ---------- */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;opacity:.55;will-change:transform}
+.b1{width:640px;height:640px;background:radial-gradient(circle,#0ea5e9,transparent 65%);top:-220px;left:-140px;animation:drift1 22s ease-in-out infinite}
+.b2{width:560px;height:560px;background:radial-gradient(circle,#7c3aed,transparent 65%);top:-160px;right:-160px;animation:drift2 26s ease-in-out infinite}
+.b3{width:520px;height:520px;background:radial-gradient(circle,#0891b2,transparent 70%);top:44%;left:38%;opacity:.28;animation:drift3 30s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(90px,70px) scale(1.12)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-80px,60px) scale(1.08)}}
+@keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,-80px) scale(1.15)}}
+
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 78%);
+}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+.cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(34,211,238,.10),rgba(167,139,250,.06) 40%,transparent 70%);
+  transform:translate(-50%,-50%);left:50%;top:20%;transition:opacity .4s;opacity:0}
+@media(hover:hover){.cursor-glow{opacity:1}}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 26px;position:relative;z-index:3}
+
+/* ---------- progress + nav ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:40;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+header{position:fixed;top:0;left:0;right:0;z-index:30;transition:.3s var(--ease)}
+header.scrolled{background:rgba(5,6,10,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.01em;font-size:15px}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--dim)}
+.nav-links a{position:relative;transition:.2s}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:.3s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover:after{width:100%}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 60px;position:relative}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:#b9c3d1;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:8px 14px;border-radius:999px;
+  width:max-content;animation:up .9s var(--ease) both}
+.pill i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;display:inline-block}
+h1{font-size:clamp(46px,8.4vw,104px);line-height:.94;letter-spacing:-.045em;font-weight:820;margin:26px 0 0;animation:up 1s var(--ease) .08s both}
+h1 .grad{background:linear-gradient(100deg,#67e8f9 0%,#a78bfa 45%,#f0abfc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% auto;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.tagline{max-width:600px;margin:26px 0 0;font-size:clamp(16px,1.6vw,19px);color:#a8b2c1;animation:up 1s var(--ease) .16s both}
+.tagline b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px;animation:up 1s var(--ease) .24s both}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-size:15px;font-weight:650;border:1px solid var(--line);overflow:hidden;transition:.28s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:linear-gradient(120deg,#22d3ee,#a78bfa);color:#05060a;border-color:transparent;box-shadow:0 12px 40px -12px rgba(34,211,238,.6)}
+.btn-solid:hover{box-shadow:0 18px 50px -12px rgba(167,139,250,.7)}
+.btn-ghost{background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+.scroll-cue{position:absolute;bottom:34px;left:26px;display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#5f6a7a}
+.scroll-cue .bar{width:44px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);position:relative;overflow:hidden}
+.scroll-cue .bar:after{content:"";position:absolute;inset:0;background:var(--cyan);animation:sweep 2.2s infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;overflow:hidden;position:relative;z-index:3;background:rgba(255,255,255,.015)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scrollx 28s linear infinite;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#7b8595}
+.marquee-track span{display:flex;align-items:center;gap:44px;white-space:nowrap}
+.marquee-track i{width:5px;height:5px;border-radius:50%;background:var(--cyan);opacity:.7}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:92px 0;position:relative;z-index:3}
+.sec-label{display:flex;align-items:center;gap:16px;margin-bottom:44px}
+.sec-label span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.sec-label .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:32px}}
+.about-grid p{font-size:17.5px;color:#b6c0cd;margin:0 0 20px}
+.about-grid p strong{color:var(--ink);font-weight:650}
+.stat-card{border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.stat:last-child{border:0}
+.stat .k{font-size:13px;color:#7f8a99;letter-spacing:.04em}
+.stat .v{font-size:14.5px;font-weight:600}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{position:relative;border:1px solid var(--line);border-radius:22px;padding:30px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;transition:.4s;
+  background:linear-gradient(120deg,rgba(34,211,238,.7),rgba(167,139,250,.7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(34,211,238,.35)}
+.card:hover:before{opacity:1}
+.card .num{font-size:11.5px;letter-spacing:.2em;color:#5f6a7a}
+.card h3{margin:14px 0 10px;font-size:21px;letter-spacing:-.02em}
+.card p{margin:0 0 20px;color:#9aa5b4;font-size:14.5px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:11.5px;letter-spacing:.03em;color:#cbd5e1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:5px 11px;border-radius:999px}
+.c-wide{grid-column:span 4}
+.c-narrow{grid-column:span 2}
+.c-half{grid-column:span 3}
+@media(max-width:900px){.c-wide,.c-narrow,.c-half{grid-column:span 6}}
+.card .glow{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35),transparent 70%);top:-70px;right:-60px;opacity:.7}
+
+/* skills */
+.skill-row{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.skill-row{grid-template-columns:1fr;gap:10px}}
+.skill-row h4{margin:0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#7f8a99;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:14px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.25s var(--ease)}
+.chip:hover{border-color:rgba(34,211,238,.45);color:#e6fbff;transform:translateY(-2px)}
+
+/* contact */
+.contact-box{border:1px solid var(--line);border-radius:26px;padding:56px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(700px 300px at 50% 0%,rgba(34,211,238,.14),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+@media(max-width:640px){.contact-box{padding:38px 24px}}
+.contact-box h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.035em;margin:0 0 16px;line-height:1.05}
+.contact-box p{color:#9aa5b4;margin:0 auto 30px;max-width:520px}
+.mail{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:650;padding:15px 28px;border-radius:14px;
+  background:linear-gradient(120deg,#22d3ee,#a78bfa);color:#05060a;transition:.3s var(--ease)}
+.mail:hover{transform:translateY(-2px);box-shadow:0 18px 50px -14px rgba(167,139,250,.8)}
+.socials{display:flex;justify-content:center;gap:26px;margin-top:28px;font-size:14px;color:#8b94a3}
+.socials a:hover{color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;position:relative;z-index:3}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#5f6a7a}
+
+/* ---------- hero network canvas ---------- */
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.75;
+  mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 96%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 96%)}
+.hero>.wrap{z-index:2}
+.hero{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#net{display:none}}
+
+/* ---------- directional scroll reveals ---------- */
+.reveal[data-dir="left"]{transform:translateX(-110px)}
+.reveal[data-dir="right"]{transform:translateX(110px)}
+.reveal[data-dir="scale"]{transform:scale(.94)}
+.reveal[data-dir="blur"]{filter:blur(10px);transform:translateY(22px)}
+.reveal.in{transform:none;filter:none}
+.sec-label .ln{transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease) .2s}
+.sec-label.in .ln{transform:scaleX(1)}
+.hero>.wrap{will-change:transform}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal[data-dir]{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+</head>
+<body>
+
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grid-bg"></div>
+<div class="noise"></div>
+<div class="cursor-glow" id="glow"></div>
+<div class="progress" id="progress"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="dot"></span> MOHAMED KHALED</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="net"></canvas>
+    <div class="wrap">
+      <div class="pill"><i></i> Open to internships &middot; Cairo</div>
+      <h1>Building systems<br>to see how they <span class="grad">break.</span></h1>
+      <p class="tagline">I'm <b>Mohamed Khaled Amin</b>, a second-year computer science student at El Shorouk Academy, working toward <b>cybersecurity</b> — one small, real project at a time.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#work">See my work</a>
+        <a class="btn btn-ghost" href="https://github.com/mohamedkhaled-dev1" target="_blank" rel="noopener">GitHub &#8599;</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="bar"></span> Scroll</div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>C++ <i></i> C# <i></i> Networking <i></i> OpenWrt <i></i> Linux <i></i> Git <i></i> Security fundamentals <i></i> WinForms <i></i></span>
+      <span>C++ <i></i> C# <i></i> Networking <i></i> OpenWrt <i></i> Linux <i></i> Git <i></i> Security fundamentals <i></i> WinForms <i></i></span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-label reveal"><span>01 — About</span><div class="ln"></div></div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>Most of what I know I learned outside the classroom: a desktop queueing system written in C#, a network gateway squeezed onto a cheap router, and a growing pile of small tools that exist because I wanted to understand something.</p>
+          <p>My interest is <strong>security</strong> — how systems fail, how attacks work in practice, and what it takes to defend them. Right now I'm sharpening my fundamentals in C++ and networking, and looking for a summer internship where I can learn from people who do this seriously.</p>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat"><span class="k">Studying</span><span class="v">Computer Science, 2nd year</span></div>
+          <div class="stat"><span class="k">Focus</span><span class="v">Cybersecurity</span></div>
+          <div class="stat"><span class="k">Based in</span><span class="v">Cairo, Egypt</span></div>
+          <div class="stat"><span class="k">Currently</span><span class="v">C++ &amp; networking</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-label reveal"><span>02 — Selected work</span><div class="ln"></div></div>
+      <div class="bento">
+
+        <article class="card c-wide reveal tilt">
+          <div class="glow"></div>
+          <div class="num">01 / DESKTOP</div>
+          <h3>Hospital Queue System</h3>
+          <p>A patient intake system built in C# and WinForms: adding patients, emergency priority handling, calling the next patient, and persistent records saved to disk. National ID validation tied to the patient name, plus search by ID.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">WinForms</span><span class="tag">File I/O</span><span class="tag">Validation</span></div>
+        </article>
+
+        <article class="card c-narrow reveal tilt">
+          <div class="num">02 / NETWORK</div>
+          <h3>Netrex Lite</h3>
+          <p>A lightweight gateway running on inexpensive OpenWrt routers — built to understand routing, packet flow and what a small network looks like from the inside.</p>
+          <div class="tags"><span class="tag">OpenWrt</span><span class="tag">Linux</span><span class="tag">Networking</span></div>
+        </article>
+
+        <article class="card c-half reveal tilt">
+          <div class="num">03 / WEB</div>
+          <h3>This site</h3>
+          <p>Hand-written HTML, CSS and a little JavaScript. No framework, no build step — just a fast static page that loads in a blink.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </article>
+
+        <article class="card c-half reveal tilt">
+          <div class="num">04 / NEXT</div>
+          <h3>What I'm building now</h3>
+          <p>A small security tool that reads my own network logs and explains what it finds in plain language. In progress.</p>
+          <div class="tags"><span class="tag">In progress</span><span class="tag">Security</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-label reveal"><span>03 — Skills</span><div class="ln"></div></div>
+      <div>
+        <div class="skill-row">
+          <h4>Languages</h4>
+          <div class="chips"><span class="chip">C++ (fundamentals)</span><span class="chip">C#</span><span class="chip">SQL basics</span></div>
+        </div>
+        <div class="skill-row">
+          <h4>Systems</h4>
+          <div class="chips"><span class="chip">Windows</span><span class="chip">Linux</span><span class="chip">Networking fundamentals</span><span class="chip">OpenWrt</span></div>
+        </div>
+        <div class="skill-row">
+          <h4>Tooling</h4>
+          <div class="chips"><span class="chip">Git &amp; GitHub</span><span class="chip">Visual Studio</span><span class="chip">VS Code</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-label reveal"><span>04 — Contact</span><div class="ln"></div></div>
+      <div class="contact-box reveal">
+        <h2>Let's build something.</h2>
+        <p>Open to internships, student collaborations, and anything security-related I can learn from. I reply fast.</p>
+        <a class="mail" href="mailto:mohamed.khaled.dev.eg@gmail.com">mohamed.khaled.dev.eg@gmail.com</a>
+        <div class="socials">
+          <a href="https://github.com/mohamedkhaled-dev1" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Mohamed Khaled Amin</span>
+    <span>Designed &amp; built by hand</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.getElementById('header'),progress=document.getElementById('progress'),glow=document.getElementById('glow');
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    header.classList.toggle('scrolled',y>20);
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(h>0?(y/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  if(window.matchMedia('(hover:hover)').matches){
+    window.addEventListener('mousemove',function(e){
+      glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';
+    },{passive:true});
+  }
+
+
+  /* directional reveals + stagger */
+  /* every block enters from its own side of the page */
+  document.querySelectorAll('.about-grid > *').forEach(function(el,i){
+    el.classList.add('reveal'); el.setAttribute('data-dir', i?'right':'left');
+  });
+  document.querySelectorAll('.bento > .card').forEach(function(el,i){
+    el.setAttribute('data-dir', i%2?'right':'left'); el.style.transitionDelay=(i*150)+'ms';
+  });
+  document.querySelectorAll('.skill-row').forEach(function(row,i){
+    var h=row.querySelector('h4'), c=row.querySelector('.chips');
+    if(h){h.classList.add('reveal');h.setAttribute('data-dir','left');h.style.transitionDelay=(i*150)+'ms';}
+    if(c){c.classList.add('reveal');c.setAttribute('data-dir','right');c.style.transitionDelay=(i*150)+'ms';}
+  });
+  document.querySelectorAll('.sec-label').forEach(function(el){ el.setAttribute('data-dir','left'); });
+  var cbox=document.querySelector('.contact-box'); if(cbox) cbox.setAttribute('data-dir','scale');
+
+  /* parallax */
+  var heroWrap=document.querySelector('.hero>.wrap'), heroNet=document.getElementById('net');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  window.addEventListener('scroll',function(){
+    if(reduce) return;
+    var y=window.scrollY||document.documentElement.scrollTop;
+    if(y<window.innerHeight*1.2){
+      if(heroWrap) heroWrap.style.transform='translateY('+(y*.14).toFixed(1)+'px)';
+      if(heroNet) heroNet.style.transform='translateY('+(y*.05).toFixed(1)+'px)';
+    }
+  },{passive:true});
+
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{threshold:0,rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else { els.forEach(function(el){el.classList.add('in');}); }
+
+  document.querySelectorAll('.tilt').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='translateY(-6px) rotateX('+(-py*4)+'deg) rotateY('+(px*4)+'deg)';
+    });
+    card.addEventListener('mouseleave',function(){ card.style.transform=''; });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var cv=document.getElementById('net'); if(!cv) return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var ctx=cv.getContext('2d'), dpr=Math.min(window.devicePixelRatio||1,2), W=0,H=0, pts=[], mouse={x:-999,y:-999};
+  var CY='34,211,238', VI='167,139,250';
+  function size(){
+    var r=cv.getBoundingClientRect();
+    W=r.width; H=r.height;
+    cv.width=W*dpr; cv.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.min(78,Math.max(28,Math.round(W*H/16000)));
+    pts=[]; for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22, r:Math.random()*1.5+.6,
+      c:Math.random()>.5?CY:VI});
+  }
+  window.addEventListener('resize',size);
+  window.addEventListener('mousemove',function(e){
+    var r=cv.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;
+  },{passive:true});
+  window.addEventListener('mouseout',function(){mouse.x=-999;mouse.y=-999;});
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      var dxm=p.x-mouse.x, dym=p.y-mouse.y, dm=Math.sqrt(dxm*dxm+dym*dym);
+      if(dm<130){ p.x+=dxm/dm*.6; p.y+=dym/dm*.6; }
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832);
+      ctx.fillStyle='rgba('+p.c+',.75)'; ctx.fill();
+    }
+    for(var i=0;i<pts.length;i++){
+      for(var j=i+1;j<pts.length;j++){
+        var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+        if(d2<22000){
+          var o=(1-d2/22000)*.30;
+          ctx.strokeStyle='rgba('+a.c+','+o.toFixed(3)+')';
+          ctx.lineWidth=.7; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  size(); frame();
+})();
+</script>
+</body>
+</html>
